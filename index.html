@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMFX TRADER – Algo Trading Hub</title>
+<meta name="description" content="AMFX TRADER – algorithmic trading robots, live gold chart and live leaderboard.">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--card:#0d1220;--line:#1c2540;--gold:#f2b632;--mint:#2ee6a6;--txt:#eef2f8;--mut:#8b97ad;--red:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.5rem;background:rgba(13,18,32,.93);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.logo{font:700 1.6rem 'Space Grotesk',sans-serif;background:linear-gradient(90deg,var(--gold),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.live{font-size:.75rem;color:#22c55e;border:1px solid #22c55e;border-radius:20px;padding:3px 12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem;padding:1rem 1rem 0}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s12{grid-column:span 12}
+@media(max-width:1100px){.s3,.s4,.s5,.s7{grid-column:span 12}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:1rem;display:flex;flex-direction:column}
+h2{font:700 1rem 'Space Grotesk',sans-serif;color:var(--mint);margin:0 0 .8rem}
+.profile{text-align:center}
+.profile img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--line);box-shadow:0 0 25px rgba(46,230,166,.2);margin:0 auto .6rem;display:block}
+.profile h1{font:700 1.4rem 'Space Grotesk',sans-serif;margin:0}
+.tag{color:var(--gold);font-size:.8rem;font-weight:600;margin-bottom:.8rem}
+.about{font-size:.8rem;color:var(--mut);text-align:left}
+.btn{display:block;width:100%;text-align:center;font-weight:700;color:#07101a;background:linear-gradient(135deg,var(--gold),var(--mint));border-radius:8px;padding:7px;font-size:.85rem;cursor:pointer;border:0}
+.btn.off{opacity:.35;cursor:not-allowed}
+.sub{display:block;font-size:.75rem;font-weight:600;margin-top:.4rem;color:var(--mint)}
+.sub.adm{color:var(--gold)}
+.note{font-size:.68rem;color:#64748b;text-align:justify;border:1px dashed #2a3552;border-radius:8px;padding:8px;margin-top:12px}
+#tv{flex:1;min-height:400px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#lb{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:400px}
+#lb li{display:flex;justify-content:space-between;gap:8px;padding:3px 8px;border-bottom:1px solid rgba(28,37,64,.5);font:700 .8rem monospace;white-space:nowrap}
+#lb .n{overflow:hidden;text-overflow:ellipsis}
+#lb .p{color:#22c55e;flex-shrink:0}
+#lb .t1{background:rgba(242,182,50,.07);border:1px solid rgba(242,182,50,.3);border-radius:4px}
+#lb .t2{background:rgba(46,230,166,.05);border:1px solid rgba(46,230,166,.25);border-radius:4px}
+#lb .t3{background:rgba(139,151,173,.07);border:1px solid rgba(139,151,173,.25);border-radius:4px}
+#lb .empty{opacity:.4}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:.6rem}
+.head h2{margin:0;color:var(--gold)}
+.lang{background:rgba(46,230,166,.1);border:1px solid var(--mint);color:var(--mint);font-weight:700;font-size:.75rem;padding:3px 12px;border-radius:20px;cursor:pointer}
+.box{background:rgba(28,37,64,.4);border:1px solid var(--line);border-radius:10px;padding:.8rem;font-size:.8rem;margin-bottom:.6rem}
+.box.warn{background:rgba(239,68,68,.04);border:1px dashed rgba(239,68,68,.35)}
+.brokers{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+@media(max-width:700px){.brokers{grid-template-columns:repeat(2,1fr)}}
+.broker{background:rgba(7,11,20,.6);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.broker b{font-size:.9rem}
+.code{display:flex;justify-content:space-between;align-items:center;gap:4px;background:rgba(28,37,64,.5);border-radius:6px;padding:4px 8px;font:.68rem monospace;color:var(--gold)}
+.code button{background:var(--mint);color:#07101a;border:0;border-radius:4px;font-size:.65rem;font-weight:700;padding:2px 6px;cursor:pointer}
+.vid{font-size:.65rem;text-align:center;border:1px solid var(--line);border-radius:6px;color:var(--mint);padding:2px}
+#vault{max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:.8rem}
+#vault a,#vault p{display:flex;justify-content:space-between;align-items:center;margin:0;background:rgba(28,37,64,.6);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:.75rem monospace}
+#vault a:hover{border-color:var(--mint);color:var(--mint)}
+#vault i{font:700 .6rem sans-serif;font-style:normal;background:var(--mint);color:#07101a;border-radius:4px;padding:1px 6px}
+#vids{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.vbox{position:relative;padding-bottom:56.25%;height:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#upd{color:var(--mint);font-size:.7rem;font-weight:600;text-align:center;margin-top:.6rem}
+.disc{margin:1rem;padding:8px;border:1px solid rgba(239,68,68,.25);border-radius:8px;font-size:.68rem;color:#64748b;text-align:justify}
+footer{text-align:center;padding:10px;font-size:.68rem;color:#4b5563;background:var(--card);border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+input,select,textarea{background:var(--bg);color:var(--txt);border:1px solid var(--line);padding:10px;border-radius:8px;margin:4px} #reviewForm{display:grid;gap:5px;max-width:650px}</style>
+</head>
+<body>
+<nav><span class="logo">📈 AMFX TRADER</span><span class="live">🟢 LIVE</span></nav>
+
+<main>
+<div class="grid">
+  <section class="card profile s3">
+    <img id="photo" alt="AMFX TRADER">
+    <h1 id="brand"></h1>
+    <div class="tag" id="tagline"></div>
+    <p class="about" id="about"></p>
+    <div id="contacts"></div>
+    <div class="note" id="risk"></div>
+  </section>
+
+  <section class="card s5">
+    <h2>📊 LIVE GOLD CHART (XAUUSD)</h2>
+    <div id="tv" style="height:440px;flex:none"></div><a class="sub" href="https://www.tradingview.com/chart/?symbol=FX_IDC%3AXAUUSD" target="_blank" rel="noopener">Open Gold Chart on TradingView</a>
+  </section>
+
+  <section class="card s4">
+    <h2>🏆 LIVE LEADERBOARD (TOP 20)</h2>
+    <ul id="lb"></ul>
+  </section>
+</div>
+
+<div class="grid">
+  <section class="card s7">
+    <div class="head"><h2 id="offer"></h2><button class="lang" onclick="toggleLang()">Language: HI | EN</button></div>
+    <div class="box">🔑 <b id="procT"></b><br><span id="procB"></span></div>
+    <div class="box warn">❌ <b id="ruleT"></b><br><span id="rule1"></span><br><span id="rule2"></span></div>
+    <div class="brokers" id="brokers"></div>
+  </section>
+
+  <section class="card s5">
+    <h2>📥 ROBOT DOWNLOADS</h2>
+    <div id="vault"></div>
+    <div id="vids"></div>
+    <div id="upd"></div>
+  </section>
+</div>
+<div class="grid"><section class="card s12"><h2>⭐ CUSTOMER REVIEWS</h2><p id="ratingSummary">No reviews yet</p><form id="reviewForm"><input name="name" placeholder="Your name" required maxlength="80"><select name="rating" required><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select><textarea name="review" placeholder="Write your review" required maxlength="1000"></textarea><button class="btn">Submit review</button></form><p id="reviewMsg" role="status"></p><div id="reviews"></div></section></div></main>
+
+<div class="disc" id="disc"></div>
+<footer>🙏 Thank you for choosing AMFX TRADER | © 2026 All Rights Reserved</footer>
+
+<script>
+/* =====================================================
+   ✏️ YAHAN APNI DETAILS BHARIYE – baaki code mat chhediye
+   Khaali ("") link wale buttons apne aap disabled dikhenge.
+   ===================================================== */
+const C = {
+  brand: "AMFX TRADER",
+  tagline: "Algorithmic Trading Specialist",
+  about: "Welcome to AMFX TRADER. Yahan aapko live gold chart, robot downloads aur live leaderboard ek hi jagah milega.",
+  photo: "photo.jpg",                       // apni photo isi folder me rakhein
+  offer: "NO HIDDEN CHARGES – LIFETIME FREE SYSTEM",
+  channel: "",                               // Telegram channel link
+  support: "", supportLabel: "@your_license_support",
+  admin: "",   adminLabel: "@your_admin",
+  chartSymbol: "FX_IDC:XAUUSD", timezone: "Asia/Kolkata",
+  approvalHours: 4,
+  brokers: [                                 // naam, partner code, register link, (optional) video link
+    { name: "Exness",  code: "YOUR_CODE", url: "", video: "" },
+    { name: "Vantage", code: "YOUR_CODE", url: "", video: "" },
+    { name: "XM",      code: "YOUR_CODE", url: "", video: "" },
+    { name: "CXM",     code: "YOUR_CODE", url: "", video: "" }
+  ],
+  robots: [                                  // robot file ka naam aur path
+    { name: "AMFX TRADER v1.0.ex5", file: "robots/AMFX TRADER v1.0.ex5" }
+  ],
+  videos: [],                                // YouTube video ID, jaise ["abc123XYZ"]
+  leaderboard: "api.php?fetch=leaderboard"            // [{"name":"Rahul","profit":"[USD] +$120.50"}, ...]
+};
+
+async function boot(){
+try { const r=await fetch("api.php?fetch=config"); if(r.ok) Object.assign(C,await r.json()); } catch(e) {}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const link = (u, label, cls) => u
+  ? `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>`
+  : `<span class="${cls} off" title="Link abhi add nahi hua">${label}</span>`;
+
+/* ---------- Text (Hindi / English) ---------- */
+const names = C.brokers.map(b => b.name).join(", ");
+const T = {
+  HI: {
+    procT: "रोबोट प्राप्त करने की पूरी प्रक्रिया:",
+    procB: `रोबोट दाईं तरफ के बॉक्स में उपलब्ध है, वहाँ से सीधे Download करके अपने चार्ट पर लगाएँ। आपका लाइसेंस तभी अप्रूव होगा जब आपका ट्रेडिंग अकाउंट ${C.brand} के ऑफिशियल लिंक (पार्टनरशिप) से बना होगा। अकाउंट पहले से है तो पार्टनर चेंज कर सकते हैं, नहीं है तो नया अकाउंट बनाएँ। वेरिफाई होने के बाद ${C.approvalHours} घंटे में लाइसेंस अप्रूव हो जाएगा। ज़्यादा जानकारी के लिए सपोर्ट या एडमिन से संपर्क करें।`,
+    ruleT: "महत्वपूर्ण नियम:",
+    rule1: "• रोबोट सिर्फ Real Account पर चलता है, Demo Account पर नहीं।",
+    rule2: `• रोबोट सिर्फ इन ब्रोकर्स पर चलता है: ${names}। इनके अलावा किसी और ब्रोकर पर रोबोट नहीं लगेगा।`,
+    upd: "🔄 आने वाले सभी रोबोट अपडेट्स इसी बॉक्स में मिलेंगे।",
+    risk: `⚠️ <b>Risk Disclaimer:</b> Forex trading में high risk है। ${C.brand} केवल automated trading tools देता है, financial advice नहीं। इनके उपयोग से होने वाले किसी भी नुकसान की ज़िम्मेदारी user की है।`,
+    disc: "⚠️ <b>Disclaimer:</b> Profit की कोई गारंटी नहीं है। Trading में high risk है। Profit/Loss के लिए user स्वयं ज़िम्मेदार है। केवल 18+ users के लिए।"
+  },
+  EN: {
+    procT: "How to get the robot:",
+    procB: `The robot is in the box on the right. Download it and attach it to your chart. Your license is approved only if your trading account was opened through the official ${C.brand} link (partnership). If you already have an account, you can change your partner; if not, open a new one. After verification, your license is approved within ${C.approvalHours} hours. For help, contact License Support or the Admin.`,
+    ruleT: "Important rules:",
+    rule1: "• The robot works on Real Accounts only, not on Demo Accounts.",
+    rule2: `• The robot works only with these brokers: ${names}. It will not attach on any other broker.`,
+    upd: "🔄 All future robot updates will appear in this box.",
+    risk: `⚠️ <b>Risk Disclaimer:</b> Forex trading carries high risk. ${C.brand} provides automated trading tools only, not financial advice. You use them at your own risk and ${C.brand} is not responsible for any losses.`,
+    disc: "⚠️ <b>Disclaimer:</b> Profits are not guaranteed. Trading is high risk. The user is responsible for all profit and loss. For users 18+ only."
+  }
+};
+let lang = "HI";
+function applyLang() {
+  const t = {...T[lang], ...(C.texts?.[lang] || {})};
+  ["procT","ruleT","rule1","rule2","procB","upd"].forEach(k => $(k).textContent = t[k]);
+  $("risk").textContent = t.risk.replace(/<[^>]*>/g, ""); $("disc").textContent = t.disc.replace(/<[^>]*>/g, "");
+}
+window.toggleLang = function() { lang = lang === "HI" ? "EN" : "HI"; applyLang(); }
+
+/* ---------- Static content ---------- */
+$("brand").textContent = C.brand;
+$("tagline").textContent = C.tagline;
+$("about").textContent = C.about;
+$("offer").textContent = "🎁 " + C.offer;
+
+$("photo").onerror = function(){ this.onerror = null; this.src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#1c2540"/><text x="60" y="72" font-size="40" text-anchor="middle" fill="#f2b632" font-family="sans-serif" font-weight="700">AM</text></svg>'); };
+$("photo").src = C.photo;
+$("contacts").innerHTML =
+  link(C.channel, "📢 Join Free Telegram Channel", "btn") +
+  link(C.support, "🔑 License Support: " + esc(C.supportLabel), "sub") +
+  link(C.admin, "👤 Admin Contact: " + esc(C.adminLabel), "sub adm");
+
+$("brokers").innerHTML = C.brokers.map(b => `
+  <div class="broker"><b>${esc(b.name)}</b>
+    <div class="code"><span>Code: <b>${esc(b.code)}</b></span><button onclick="copyCode(this,this.previousElementSibling.querySelector('b').textContent)">Copy</button></div>
+    ${link(b.url, "Register", "btn")}${b.video ? link(b.video, "📺 IB Video", "vid") : ""}
+  </div>`).join("");
+
+$("vault").innerHTML = C.robots.length
+  ? C.robots.map(r => `<a href="${esc(r.file)}" download><span>📄 ${esc(r.name)}</span><i>DOWNLOAD</i></a>`).join("")
+  : "<p>Abhi koi robot add nahi hua.</p>";
+$("vids").innerHTML = C.videos.map(id => `<div class="vbox"><iframe src="https://www.youtube.com/embed/${esc(id)}?rel=0&playsinline=1" allowfullscreen loading="lazy"></iframe></div>`).join("");
+
+window.copyCode = function(btn, text) {
+  const done = () => { const o = btn.textContent; btn.textContent = "Done!"; setTimeout(() => btn.textContent = o, 1800); };
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(done).catch(() => {
+    const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); done(); } catch (e) {} t.remove();
+  });
+}
+
+/* ---------- Leaderboard (sirf real data dikhayein) ---------- */
+function drawLB(data) {
+  const medals = ["💎", "⭐", "✨"];
+  let h = "";
+  for (let i = 0; i < 20; i++) {
+    const d = data[i], cls = (i < 3 ? "t" + (i + 1) : "") + (d ? "" : " empty");
+    const rank = i < 3 ? medals[i] : String(i + 1).padStart(2, "0") + ".";
+    h += `<li class="${cls}"><span class="n">${rank} ${d ? esc(String(d.name).slice(0, 18)) : "—"}</span><span class="p">${d ? esc(d.profit) : ""}</span></li>`;
+  }
+  $("lb").innerHTML = h;
+}
+function loadLB() {
+  fetch(C.leaderboard + "&t=" + Date.now()).then(r => r.json())
+    .then(d => drawLB(Array.isArray(d) ? d : []))
+    .catch(() => drawLB([]));
+}
+loadLB(); setInterval(loadLB, 10000);
+
+/* ---------- TradingView chart ---------- */
+const s = document.createElement("script");
+s.src = "https://s3.tradingview.com/tv.js";
+s.onload = () => new TradingView.widget({ autosize: true, symbol: C.chartSymbol, interval: "15", timezone: C.timezone, theme: "dark", style: "1", locale: "en", enable_publishing: false, allow_symbol_change: true, container_id: "tv" });
+s.onerror=()=>{$("tv").textContent="Chart unavailable — use the TradingView link below."};
+document.head.appendChild(s);
+
+async function loadReviews(){try{const r=await fetch('api.php?fetch=reviews');if(!r.ok)throw Error();const d=await r.json();$('ratingSummary').textContent=d.count?`${d.average}/5 • ${d.count} reviews`:'No reviews yet';$('reviews').innerHTML=d.rows.map(x=>`<div class="box"><b>${esc(x.name)}</b> ${'★'.repeat(Number(x.rating))}<p>${esc(x.review)}</p></div>`).join('');}catch(e){$('ratingSummary').textContent='Reviews unavailable';}}
+$('reviewForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);f.append('action','review');try{const r=await fetch('api.php',{method:'POST',body:f});if(!r.ok)throw Error();$('reviewMsg').textContent='Review submitted for moderation.';e.target.reset();}catch(e){$('reviewMsg').textContent='Could not submit review. Try again later.';}};
+applyLang();
+loadReviews();
+}
+boot();
+</script>
+</body>
+</html>
